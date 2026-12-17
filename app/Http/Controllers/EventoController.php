@@ -36,7 +36,7 @@ class EventoController extends Controller
      */
     public function create()
     {
-        $artistas = auth()->user()->artistas()->where('visible', true)->get();
+        $artistas = auth()->user()->artistas()->aprobados()->get();
 
         if ($artistas->isEmpty()) {
             return redirect()->route('artista.create')
@@ -59,7 +59,7 @@ class EventoController extends Controller
      */
     public function store(StoreEventoRequest $request)
     {
-        $artistas = auth()->user()->artistas()->where('visible', true)->get();
+        $artistas = auth()->user()->artistas()->aprobados()->get();
 
         if ($artistas->isEmpty()) {
             abort(403);
@@ -131,7 +131,7 @@ class EventoController extends Controller
     {
         $this->authorize('update', $evento);
 
-        $artistas = auth()->user()->artistas()->where('visible', true)->get();
+        $artistas = auth()->user()->artistas()->aprobados()->get();
         $artistasSeleccionados = $evento->artistas->pluck('id')->toArray();
 
         return view('eventos.edit', compact('evento', 'artistas', 'artistasSeleccionados'));
@@ -155,7 +155,7 @@ class EventoController extends Controller
     {
         $this->authorize('update', $evento);
 
-        $artistas = auth()->user()->artistas()->where('visible', true)->get();
+        $artistas = auth()->user()->artistas()->aprobados()->get();
         $idsDelUser = $artistas->pluck('id')->toArray();
 
         $data = $request->validated();
@@ -234,7 +234,7 @@ class EventoController extends Controller
      */
     public function unirse(Request $request, Evento $evento)
     {
-        $artistas = auth()->user()->artistas()->where('visible', true)->get();
+        $artistas = auth()->user()->artistas()->aprobados()->get();
 
         if ($artistas->isEmpty()) {
             abort(403);

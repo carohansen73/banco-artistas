@@ -19,14 +19,14 @@ class DashboardController extends Controller
         // Status principales
         // 1. Artista
         $totalArtistas = Artista::count();
-        $pendientesCount = Artista::where('visible', false)->count();
+        $pendientesCount = Artista::where('estado', Artista::ESTADO_PENDIENTE)->count();
         $nuevosEsteMes = Artista::whereMonth('created_at', $hoy->month)
             ->whereYear('created_at', $hoy->year)
             ->count();
 
         // --- Artistas pendientes (máx. 5 para la tabla del dashboard) ---
         $artistas_pendientes = Artista::with(['user', 'disciplina'])
-            ->where('visible', false)
+            ->where('estado', Artista::ESTADO_PENDIENTE)
             ->latest()
             ->take(5)
             ->get();

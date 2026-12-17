@@ -53,6 +53,59 @@
                                 {{ $artista->localidad }}
                             </p>
 
+                            {{-- Estado de revisión --}}
+                            <div class="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                                    Estado de la inscripción
+                                </p>
+                                <p class="text-sm font-medium text-gray-900 dark:text-gray-100 mt-1">
+                                    {{ ucfirst($artista->estado) }}
+                                </p>
+
+                                @if ($artista->estado === 'rechazado' && $artista->motivo_rechazo)
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                        Motivo: {{ $artista->motivo_rechazo }}
+                                    </p>
+                                @endif
+
+                                @if ($artista->estado === 'aprobado' && ! $artista->acepta_difusion)
+                                    <p class="text-xs text-orange-600 dark:text-orange-400 mt-1">
+                                        No se muestra en el sitio: el artista no aceptó la difusión.
+                                    </p>
+                                @endif
+
+                                @if ($artista->estado !== 'aprobado')
+                                    <form method="POST" action="{{ route('admin.artistas.aprobar', $artista) }}" class="mt-3">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit"
+                                                class="w-full text-sm px-3 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-500">
+                                            Aprobar
+                                        </button>
+                                    </form>
+                                @endif
+
+                                @if ($artista->estado !== 'rechazado')
+                                    <details class="mt-2" @if ($errors->has('motivo_rechazo')) open @endif>
+                                        <summary class="cursor-pointer text-sm text-red-600 dark:text-red-400">Rechazar…</summary>
+                                        <form method="POST" action="{{ route('admin.artistas.rechazar', $artista) }}" class="mt-2 space-y-2">
+                                            @csrf
+                                            @method('PATCH')
+                                            <textarea name="motivo_rechazo" rows="3" required maxlength="1000"
+                                                      placeholder="Motivo del rechazo (se le envía al artista)"
+                                                      class="w-full text-sm rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100">{{ old('motivo_rechazo') }}</textarea>
+                                            @error('motivo_rechazo')
+                                                <p class="text-xs text-red-600">{{ $message }}</p>
+                                            @enderror
+                                            <button type="submit"
+                                                    class="w-full text-sm px-3 py-2 rounded-md bg-red-600 text-white hover:bg-red-500">
+                                                Confirmar rechazo
+                                            </button>
+                                        </form>
+                                    </details>
+                                @endif
+                            </div>
+
                             {{-- Toggle visible --}}
                             <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
                                 <div>
@@ -71,6 +124,7 @@
                                         data-visibility-toggle
                                         data-url="{{ route('admin.artistas.visibility', $artista) }}"
                                         @checked($artista->visible)
+                                        @disabled($artista->estado !== 'aprobado')
                                         aria-label="Visible al público"
                                     >
                                     <span class="relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-indigo-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-indigo-800 dark:peer-checked:bg-indigo-500 rtl:peer-checked:after:-translate-x-full"></span>

@@ -9,7 +9,7 @@ class EventosComposer
     public function compose(View $view): void
     {
         $misArtistas = auth()->check()
-        ? auth()->user()->artistas()->where('visible', true)->get()
+        ? auth()->user()->artistas()->aprobados()->get()
         : collect();
 
         $misArtistasIds = $misArtistas->pluck('id')->toArray();

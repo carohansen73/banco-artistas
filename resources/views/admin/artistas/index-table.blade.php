@@ -18,6 +18,9 @@
                     <th scope="col" class="py-3 px-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                         Disciplina
                     </th>
+                    <th scope="col" class="py-3 px-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                        Estado
+                    </th>
                     <th scope="col" class="py-3 text-center text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                         Visible
                     </th>
@@ -27,6 +30,11 @@
                 @foreach ($artistas as $artista)
 
                     @php
+                        $estadoClases = [
+                            'pendiente' => 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300',
+                            'aprobado'  => 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
+                            'rechazado' => 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
+                        ];
                         $colores = [
                             'artes-plasticas' => 'bg-emerald-700 text-white',
                             'artesanias'      => 'bg-yellow-700 text-white',
@@ -63,6 +71,14 @@
                                 {{ $artista->disciplina->nombre ?? '—' }}
                             </span>
                         </td>
+                        <td class="py-4 px-4 align-middle">
+                            <span class="inline-flex items-center text-xs px-2 py-0.5 rounded {{ $estadoClases[$artista->estado] ?? '' }}">
+                                {{ ucfirst($artista->estado) }}
+                            </span>
+                            @if ($artista->estado === 'aprobado' && ! $artista->acepta_difusion)
+                                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">Sin difusión</div>
+                            @endif
+                        </td>
                         <td class="py-4 align-middle">
                             <div class="flex flex-col items-center gap-1">
                                 <label class="relative inline-flex cursor-pointer items-center">
@@ -72,6 +88,7 @@
                                         data-visibility-toggle
                                         data-url="{{ route('admin.artistas.visibility', $artista) }}"
                                         @checked($artista->visible)
+                                        @disabled($artista->estado !== 'aprobado')
                                         aria-label="Visible al público: {{ $artista->nombre_artistico }}"
                                     >
                                     <span class="relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-indigo-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-indigo-800 dark:peer-checked:bg-indigo-500 rtl:peer-checked:after:-translate-x-full"></span>

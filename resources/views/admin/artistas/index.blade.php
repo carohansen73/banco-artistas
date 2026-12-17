@@ -35,6 +35,9 @@
                             data-search-form
                             class="w-full sm:w-96"
                         >
+                            @if (request('estado'))
+                                <input type="hidden" name="estado" value="{{ request('estado') }}">
+                            @endif
 
                             <x-admin-search-box
                                 name="search"
@@ -47,6 +50,16 @@
 
                     </div>
                     {{-- hasta aca buscador --}}
+
+                    {{-- Filtro por estado --}}
+                    <div class="mb-4 flex flex-wrap gap-2 text-sm">
+                        @foreach ([null => 'Todos', 'pendiente' => 'Pendientes', 'aprobado' => 'Aprobados', 'rechazado' => 'Rechazados'] as $valor => $etiqueta)
+                            <a href="{{ route('admin.artistas.index', array_filter(['estado' => $valor, 'search' => (string) $search])) }}"
+                               class="px-3 py-1 rounded-md border {{ (request('estado') ?: null) === $valor ? 'bg-indigo-600 text-white border-indigo-600' : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700' }}">
+                                {{ $etiqueta }}
+                            </a>
+                        @endforeach
+                    </div>
 
                     {{-- CONTENEDOR PARA LOS RESULTADOS --}}
                     <div id="tabla-resultados">

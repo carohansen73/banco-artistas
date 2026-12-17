@@ -26,6 +26,8 @@ Route::get('/artistas/buscar', [ArtistaController::class, 'buscar'])->name('arti
 Route::get('/artistas', [ArtistaController::class, 'index'])->name('artistas.index');
 Route::patch('/artistas/{artista:id}/visibility', [ArtistaController::class, 'updateVisibility'])
     ->name('artistas.visibility');
+Route::patch('/artistas/{artista}/aprobar', [ArtistaController::class, 'aprobar'])->name('artistas.aprobar');
+Route::patch('/artistas/{artista}/rechazar', [ArtistaController::class, 'rechazar'])->name('artistas.rechazar');
 Route::get('/artistas/{artista}', [ArtistaController::class, 'show'])->name('artistas.show');
 Route::delete('/artistas/{artista}/media/{tipo}/{id}', [ArtistaController::class, 'destroyMedia'])->name('artistas.media.destroy');
 

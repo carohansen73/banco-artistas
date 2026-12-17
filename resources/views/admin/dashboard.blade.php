@@ -25,7 +25,7 @@
                             Se inscribieron pero aún no están visibles al público. Revisá y activá su perfil.
                         </p>
                     </div>
-                    <a href="{{ route('admin.artistas.index', ['visible' => '0']) }}"
+                    <a href="{{ route('admin.artistas.index', ['estado' => 'pendiente']) }}"
                        class="shrink-0 text-sm px-4 py-2 rounded-md border border-gray-300 dark:border-gray-600
                               text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700
                               transition-colors duration-150 whitespace-nowrap">
@@ -110,7 +110,7 @@
                         Nuevas inscripciones sin publicar
                     </h3>
                     @if ($pendientesCount > 5)
-                        <a href="{{ route('admin.artistas.index', ['visible' => '0']) }}"
+                        <a href="{{ route('admin.artistas.index', ['estado' => 'pendiente']) }}"
                            class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline">
                             Ver los {{ $pendientesCount }} pendientes
                         </a>

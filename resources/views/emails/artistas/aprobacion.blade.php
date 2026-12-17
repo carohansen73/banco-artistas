@@ -10,7 +10,11 @@
 
     <p>¡Excelente noticia, <strong>{{ $artista->nombre_artistico }}</strong>!</p>
 
-    <p>Tu inscripción en el <strong>Banco de Artistas de Tres Arroyos</strong> fue revisada y aprobada. Tu perfil ahora es visible al público y forma parte del catálogo cultural del Partido de Tres Arroyos.</p>
+    <p>Tu inscripción en el <strong>Banco de Artistas de Tres Arroyos</strong> fue revisada y aprobada. @if ($artista->acepta_difusion)
+        Tu perfil ahora es visible al público y forma parte del catálogo cultural del Partido de Tres Arroyos.
+    @else
+        Como indicaste que no aceptás la difusión, tu perfil <strong>no se mostrará en el sitio</strong> por ahora. Cuando quieras publicarlo, editá tu perfil y aceptá la difusión: se publicará automáticamente.
+    @endif</p>
 
     <div class="info-card">
         <div class="info-row">
@@ -26,7 +30,7 @@
         <div class="info-row">
             <span class="info-label">Estado</span>
             <span class="info-value">
-                <span class="badge badge-aprobado">Activo y visible</span>
+                <span class="badge badge-aprobado">{{ $artista->acepta_difusion ? 'Activo y visible' : 'Aprobado (sin difusión)' }}</span>
             </span>
         </div>
     </div>

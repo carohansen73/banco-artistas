@@ -38,6 +38,8 @@ class ArtistaTest extends TestCase
             'domicilio',
             'rol_proyecto',
             'visible',
+            'estado',
+            'motivo_rechazo',
         ];
 
         $this->assertEquals($expected, $artista->getFillable());

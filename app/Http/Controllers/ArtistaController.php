@@ -56,7 +56,7 @@ class ArtistaController extends Controller
      */
     public function home()
     {
-        $artistas = Artista::where('visible', 1)->orderBy('created_at', 'desc')->take(12)->get();
+        $artistas = Artista::publicos()->orderBy('created_at', 'desc')->take(12)->get();
         $eventos = Evento::with('artistas')
             ->activos()
             ->destacados()
@@ -79,7 +79,7 @@ class ArtistaController extends Controller
     */
     public function index()
     {
-        $artistas = Artista::where('visible', 1)
+        $artistas = Artista::publicos()
             ->with('disciplina', 'generos')
             ->orderBy('nombre_artistico', 'desc')
             ->get();
@@ -114,6 +114,14 @@ class ArtistaController extends Controller
      */
     public function show(Artista $artista)
     {
+        // Solo perfiles públicos; el dueño y los admins pueden previsualizar.
+        if (! $artista->esPublico()) {
+            $user = auth()->user();
+            $puede = $user && ($user->id === $artista->user_id
+                || $user->hasAnyRole(['admin', 'super-admin']));
+            abort_unless($puede, 404);
+        }
+
         $artista->load(['disciplina', 'generos', 'redes', 'media', 'tracks']);
 
         $fotos      = $artista->media->where('tipo', 'foto');
@@ -198,6 +206,7 @@ class ArtistaController extends Controller
         // Los nuevos perfiles quedan ocultos hasta ser aprobados
         // por un administrador del área de Cultura.
         $data['visible'] = false;
+        $data['estado']  = Artista::ESTADO_PENDIENTE;
 
         $artista = Artista::create($data);
 
@@ -445,6 +454,12 @@ class ArtistaController extends Controller
         $data['integrantes'] = array_values(
             array_filter($data['integrantes'] ?? [], fn($v) => trim($v) !== '')
         ) ?: null;
+
+        // Un perfil rechazado que se edita se reenvía a revisión.
+        if ($artista->estado === Artista::ESTADO_RECHAZADO) {
+            $data['estado'] = Artista::ESTADO_PENDIENTE;
+            $data['motivo_rechazo'] = null;
+        }
 
         $artista->update($data);
         $artista->generos()->sync($request->generos ?? []);
@@ -699,7 +714,7 @@ class ArtistaController extends Controller
      */
     public function searchArtists(Request $request){
 
-        $query = Artista::where('visible', 1)->with(['disciplina', 'generos']);
+        $query = Artista::publicos()->with(['disciplina', 'generos']);
 
         // Construye dinámicamente la consulta aplicando
         // únicamente los filtros enviados por el usuario.

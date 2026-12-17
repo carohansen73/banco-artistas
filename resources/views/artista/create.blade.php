@@ -240,7 +240,8 @@
 
                         {{-- DIFUSIÓN --}}
                         <div class="form-group col-sm-6 p-2">
-                            <label class="ps-1"><strong>¿Le interesa que Cultura difunda su actividad en otras localidades?</strong> <span class="text-red">*</span></label>
+                            <label class="ps-1"><strong>¿Autoriza que Cultura difunda su actividad?</strong> <span class="text-red">*</span></label>
+                            <small class="d-block text-muted ps-1">Si elige "No", su perfil no se mostrará en el sitio público.</small>
                             <select name="acepta_difusion"
                                 class="form-control @error('acepta_difusion') is-invalid @enderror" required>
                                 <option value="">— Seleccioná —</option>

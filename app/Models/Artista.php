@@ -29,6 +29,8 @@ class Artista extends Model
         'domicilio',
         'rol_proyecto',
         'visible',
+        'estado',
+        'motivo_rechazo',
     ];
 
     protected $casts = [
@@ -38,6 +40,10 @@ class Artista extends Model
         'visible'            => 'boolean',
         'integrantes'        => 'array',
     ];
+
+    public const ESTADO_PENDIENTE = 'pendiente';
+    public const ESTADO_APROBADO  = 'aprobado';
+    public const ESTADO_RECHAZADO = 'rechazado';
 
     // Auto-genera el slug desde el nombre artístico
     protected static function boot()
@@ -80,6 +86,31 @@ class Artista extends Model
     {
         return $this->belongsToMany(Evento::class, 'artista_evento')
                     ->withTimestamps();
+    }
+
+    // --- Scopes ---
+
+    public function scopeAprobados($query)
+    {
+        return $query->where('estado', self::ESTADO_APROBADO);
+    }
+
+    /**
+     * Perfiles que se muestran en el sitio público:
+     * aprobados por el admin, visibles y con difusión aceptada por el artista.
+     */
+    public function scopePublicos($query)
+    {
+        return $query->where('estado', self::ESTADO_APROBADO)
+                     ->where('visible', true)
+                     ->where('acepta_difusion', true);
+    }
+
+    public function esPublico(): bool
+    {
+        return $this->estado === self::ESTADO_APROBADO
+            && $this->visible
+            && $this->acepta_difusion;
     }
 
     // Helpers útiles
