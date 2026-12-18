@@ -108,9 +108,11 @@ class Artista extends Model
 
     public function esPublico(): bool
     {
-        return $this->estado === self::ESTADO_APROBADO
-            && $this->visible
-            && $this->acepta_difusion;
+        // OJO: dentro del modelo `$this->visible` es la propiedad de Eloquent
+        // (atributos serializables), no la columna: hay que usar getAttribute().
+        return $this->getAttribute('estado') === self::ESTADO_APROBADO
+            && (bool) $this->getAttribute('visible')
+            && (bool) $this->getAttribute('acepta_difusion');
     }
 
     // Helpers útiles

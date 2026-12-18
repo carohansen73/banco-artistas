@@ -31,6 +31,14 @@ class ArtistaEstadoTest extends TestCase
         $this->assertEquals([$ok->id], Artista::publicos()->pluck('id')->all());
     }
 
+    public function test_perfil_publico_se_ve_sin_login(): void
+    {
+        $a = Artista::factory()->create(['estado' => 'aprobado', 'visible' => true, 'acepta_difusion' => true]);
+
+        $this->assertTrue($a->fresh()->esPublico());
+        $this->get(route('artista.show', $a->slug))->assertOk();
+    }
+
     public function test_perfil_no_publico_da_404_a_invitados(): void
     {
         $a = Artista::factory()->create(['estado' => 'aprobado', 'visible' => false, 'acepta_difusion' => true]);
