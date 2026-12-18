@@ -156,7 +156,8 @@ class ArtistaController extends Controller
     {
         $user = Auth::user();
         $disciplinas = Disciplina::where('pendiente_revision', false)->orderBy('nombre')->get();
-        return view('artista.create', compact('disciplinas'));
+        $localidades = \App\Models\Localidad::activas()->orderBy('nombre')->get();
+        return view('artista.create', compact('disciplinas', 'localidades'));
     }
 
     /**
@@ -173,7 +174,7 @@ class ArtistaController extends Controller
      */
     public function store(StoreArtistaRequest $request)
     {
-        $data = $request->validated();
+        $data = $request->validatedConLocalidad();
 
         // Evita que un mismo usuario registre más de un perfil con el mismo nombre artístico.
         $existe = Artista::where('user_id', Auth::id())
@@ -413,10 +414,11 @@ class ArtistaController extends Controller
         $redes          = $artista->redes->keyBy('plataforma');
         $redesConfig    = config('redes');
         $eventos          = $artista->eventos()->orderByDesc('fecha_inicio')->get();
+        $localidades    = \App\Models\Localidad::activas()->orderBy('nombre')->get();
 
         return view('artista.edit', compact(
             'artista', 'disciplinas', 'generos', 'generosActivos',
-            'fotos', 'videos', 'tracks', 'redes', 'redesConfig', 'eventos'
+            'fotos', 'videos', 'tracks', 'redes', 'redesConfig', 'eventos', 'localidades'
         ));
     }
 
@@ -434,7 +436,7 @@ class ArtistaController extends Controller
     {
         $this->authorize('update', $artista);
 
-        $data = $request->validated();
+        $data = $request->validatedConLocalidad();
 
         if ($request->hasFile('img_perfil')) {
             //  Elimina la imagen anterior

@@ -39,6 +39,12 @@ return [
       'icon' => 'tag',
     ],
     [
+      'label' => 'Localidades',
+      'route' => 'admin.localidades.index',
+      'active' => 'admin.localidades.*',
+      'icon' => 'map-pin',
+    ],
+    [
       'label' => 'Usuarios',
       'route' => 'admin.usuarios.index',
       'active' => 'admin.usuarios.*',

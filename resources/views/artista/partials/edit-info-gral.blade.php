@@ -77,13 +77,7 @@
                     @error('nombre_artistico') <small class="text-danger">{{ $message }}</small> @enderror
                 </div>
 
-                <div class="form-group col-sm-6 p-2">
-                    <label class="ps-1"><strong>Localidad</strong> <span class="text-red">*</span></label>
-                    <input type="text" name="localidad"
-                        class="form-control @error('localidad') is-invalid @enderror"
-                        value="{{ old('localidad', $artista->localidad) }}" required>
-                    @error('localidad') <small class="text-danger">{{ $message }}</small> @enderror
-                </div>
+                @include('artista.partials.campo-localidad')
 
                 {{-- DISCIPLINA --}}
                 <div class="form-group col-sm-6 p-2">

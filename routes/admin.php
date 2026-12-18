@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ArtistaController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DisciplinaGeneroController;
 use App\Http\Controllers\Admin\EventoController;
+use App\Http\Controllers\Admin\LocalidadController;
 use App\Http\Controllers\Admin\PlaceholderController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +44,14 @@ Route::delete('/disciplinas-generos/{disciplina}', [DisciplinaGeneroController::
 Route::post('generos', [DisciplinaGeneroController::class, 'storeGenero'])->name('generos.store');
 Route::delete('generos/{genero}', [DisciplinaGeneroController::class, 'destroyGenero'])->name('generos.destroy');
 
+
+/* LOCALIDADES */
+Route::get('/localidades', [LocalidadController::class, 'index'])->name('localidades.index');
+Route::get('/localidades/{localidad}/edit', [LocalidadController::class, 'edit'])->name('localidades.edit');
+Route::put('/localidades/{localidad}', [LocalidadController::class, 'update'])->name('localidades.update');
+Route::post('/localidades/{localidad}/unir', [LocalidadController::class, 'merge'])->name('localidades.merge');
+Route::delete('/localidades/{localidad}', [LocalidadController::class, 'destroy'])->name('localidades.destroy');
+Route::patch('/localidades/asignar/{artista:id}', [LocalidadController::class, 'asignar'])->name('localidades.asignar');
 
 /* USUARIOS */
 // Route::get('/usuarios', [PlaceholderController::class, 'show'])->name('usuarios.index');

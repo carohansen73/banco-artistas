@@ -25,6 +25,7 @@ class ArtistaTest extends TestCase
             'disciplina_id',
             'nombre_artistico',
             'localidad',
+            'localidad_id',
             'slug',
             'img_perfil',
             'descripcion_actividad',

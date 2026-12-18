@@ -3,10 +3,18 @@
 namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
+use App\Http\Requests\Concerns\ResuelveLocalidad;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreArtistaRequest extends FormRequest
 {
+    use ResuelveLocalidad;
+
+    protected function prepareForValidation(): void
+    {
+        $this->resolverLocalidad();
+    }
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -26,6 +34,7 @@ class StoreArtistaRequest extends FormRequest
             'disciplina_id'         => 'required|exists:disciplinas,id',
             'nombre_artistico'      => 'required|string|max:255',
             'localidad'             => 'required|string|max:255',
+            'localidad_id'          => 'nullable|exists:localidades,id',
             'telefono'              => 'required|string|max:50',
             'domicilio'             => 'nullable|string|max:255',
             'rol_proyecto'          => 'nullable|string|max:100',
