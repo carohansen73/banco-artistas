@@ -27,7 +27,6 @@ class ArtistaTest extends TestCase
             'user_id'               => $user->id,
             'disciplina_id'         => $disciplina->id,
             'nombre_artistico'      => 'Los Redondos',
-            'localidad'             => 'Quilmes',
             'slug'                  => 'los-redondos-xyz123',
             'descripcion_actividad' => 'Rock argentino',
             'anio_inicio'           => 1980,
@@ -40,7 +39,6 @@ class ArtistaTest extends TestCase
         // Verificar que se guardó
         $this->assertDatabaseHas('artistas', [
             'nombre_artistico' => 'Los Redondos',
-            'localidad'        => 'Quilmes',
         ]);
 
         // Verificar que está en la BD
@@ -60,7 +58,6 @@ class ArtistaTest extends TestCase
             'user_id'               => $user->id,
             'disciplina_id'         => $disciplina->id,
             'nombre_artistico'      => 'Test Band',
-            'localidad'             => 'CABA',
             'slug'                  => 'test-band-xyz',
             'descripcion_actividad' => 'Test',
             'anio_inicio'           => 2024,
@@ -69,7 +66,7 @@ class ArtistaTest extends TestCase
             'acepta_difusion'       => false,
         ]);
 
-        $this->assertFalse($artista->visible);
+        $this->assertFalse($artista->refresh()->visible);
     }
 
     /**
@@ -84,7 +81,6 @@ class ArtistaTest extends TestCase
             'user_id'               => $user->id,
             'disciplina_id'         => $disciplina->id,
             'nombre_artistico'      => 'Test',
-            'localidad'             => 'CABA',
             'slug'                  => 'test-xyz',
             'descripcion_actividad' => 'Test',
             'anio_inicio'           => 2024,
@@ -110,7 +106,6 @@ class ArtistaTest extends TestCase
             'user_id'               => $user->id,
             'disciplina_id'         => $disciplina->id,
             'nombre_artistico'      => 'Test',
-            'localidad'             => 'CABA',
             'slug'                  => 'test-xyz',
             'descripcion_actividad' => 'Test',
             'anio_inicio'           => 2024,
@@ -136,7 +131,6 @@ class ArtistaTest extends TestCase
             'user_id'               => $user->id,
             'disciplina_id'         => $disciplina->id,
             'nombre_artistico'      => 'Los Redondos',
-            'localidad'             => 'Quilmes',
             'slug'                  => 'test-xyz',
             'descripcion_actividad' => 'Rock',
             'integrantes'           => ['Juan', 'María'],  // Array

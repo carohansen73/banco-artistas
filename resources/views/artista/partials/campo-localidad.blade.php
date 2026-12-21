@@ -1,9 +1,7 @@
 {{-- Localidad: lista del partido + "Otra" (texto libre). Espera $localidades y opcional $artista --}}
 @php
-    $actual = old('localidad_id', isset($artista)
-        ? ($artista->localidad_id ?: ($artista->localidad ? 'otra' : ''))
-        : '');
-    $textoOtra = old('localidad', isset($artista) && ! $artista->localidad_id ? $artista->localidad : '');
+    $actual = old('localidad_id', isset($artista) ? ($artista->localidad_id ?: '') : '');
+    $textoOtra = old('localidad', '');
 @endphp
 <div class="form-group col-sm-6 p-2" data-localidad-campo>
     <label class="ps-1"><strong>Localidad</strong> <span class="text-red">*</span></label>

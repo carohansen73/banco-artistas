@@ -29,6 +29,9 @@ trait ResuelveLocalidad
             $data['localidad_id'] = $localidad->id;
         }
 
+        // El texto solo sirve para resolver la localidad; no se guarda en el perfil
+        unset($data['localidad']);
+
         return $data;
     }
 

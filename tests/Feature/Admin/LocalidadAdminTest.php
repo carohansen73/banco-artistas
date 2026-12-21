@@ -23,11 +23,10 @@ class LocalidadAdminTest extends TestCase
 
     public function test_listado_y_edicion_abren(): void
     {
-        Artista::factory()->create(['localidad' => 'Pigue', 'localidad_id' => null]);
         $loc = Localidad::first();
 
         $this->actingAs($this->admin())->get(route('admin.localidades.index'))
-            ->assertOk()->assertSee('Perfiles sin localidad asignada')->assertSee('Pigue');
+            ->assertOk()->assertSee('Tres Arroyos');
         $this->actingAs($this->admin())->get(route('admin.localidades.edit', $loc))->assertOk();
         $this->actingAs($this->admin())->get(route('admin.localidades.index', ['tipo' => 'otras', 'search' => 'x']))->assertOk();
     }
@@ -47,7 +46,7 @@ class LocalidadAdminTest extends TestCase
     public function test_renombrar_actualiza_el_texto_de_los_perfiles(): void
     {
         $loc = Localidad::create(['nombre' => 'Pigue', 'es_local' => false, 'activa' => true]);
-        $a = Artista::factory()->create(['localidad' => 'Pigue', 'localidad_id' => $loc->id]);
+        $a = Artista::factory()->create(['localidad_id' => $loc->id]);
 
         $this->actingAs($this->admin())->put(route('admin.localidades.update', $loc), [
             'nombre' => 'Pigüé', 'activa' => 1,
@@ -56,7 +55,7 @@ class LocalidadAdminTest extends TestCase
         $loc->refresh();
         $this->assertSame('Pigüé', $loc->nombre);
         $this->assertFalse($loc->es_local);
-        $this->assertSame('Pigüé', $a->fresh()->localidad);
+        $this->assertSame('Pigüé', $a->fresh()->nombre_localidad);
     }
 
     public function test_nombre_repetido_da_error(): void
@@ -71,14 +70,14 @@ class LocalidadAdminTest extends TestCase
     {
         $mal = Localidad::create(['nombre' => 'Claromeco', 'es_local' => false, 'activa' => true]);
         $bien = Localidad::where('nombre', 'Claromecó')->first();
-        $a = Artista::factory()->create(['localidad' => 'Claromeco', 'localidad_id' => $mal->id]);
+        $a = Artista::factory()->create(['localidad_id' => $mal->id]);
 
         $this->actingAs($this->admin())->post(route('admin.localidades.merge', $mal), ['destino_id' => $bien->id])
             ->assertSessionHasNoErrors();
 
         $this->assertNull(Localidad::find($mal->id));
         $this->assertSame($bien->id, $a->fresh()->localidad_id);
-        $this->assertSame('Claromecó', $a->fresh()->localidad);
+        $this->assertSame('Claromecó', $a->fresh()->nombre_localidad);
     }
 
     public function test_no_se_une_consigo_misma(): void
@@ -94,7 +93,7 @@ class LocalidadAdminTest extends TestCase
     {
         $vacia = Localidad::create(['nombre' => 'Vacia', 'es_local' => false, 'activa' => true]);
         $usada = Localidad::create(['nombre' => 'Usada', 'es_local' => false, 'activa' => true]);
-        Artista::factory()->create(['localidad' => 'Usada', 'localidad_id' => $usada->id]);
+        Artista::factory()->create(['localidad_id' => $usada->id]);
 
         $this->actingAs($this->admin())->delete(route('admin.localidades.destroy', $usada))
             ->assertSessionHas('error');
@@ -102,18 +101,5 @@ class LocalidadAdminTest extends TestCase
 
         $this->actingAs($this->admin())->delete(route('admin.localidades.destroy', $vacia));
         $this->assertNull(Localidad::find($vacia->id));
-    }
-
-    public function test_asignar_localidad_a_un_perfil_sin_localidad(): void
-    {
-        $a = Artista::factory()->create(['localidad' => 'TRES ARROYOS-TRES ARROYOS', 'localidad_id' => null]);
-        $loc = Localidad::where('nombre', 'Tres Arroyos')->first();
-
-        $this->actingAs($this->admin())->patch(route('admin.localidades.asignar', $a), ['localidad_id' => $loc->id])
-            ->assertSessionHasNoErrors();
-
-        $a->refresh();
-        $this->assertSame($loc->id, $a->localidad_id);
-        $this->assertSame('Tres Arroyos', $a->localidad);
     }
 }

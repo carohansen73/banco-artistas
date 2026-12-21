@@ -115,7 +115,6 @@ class UserPolicyTest extends TestCase
             'user_id'               => $artistaUser->id,
             'disciplina_id'         => $disciplina->id,
             'nombre_artistico'      => 'Test Band',
-            'localidad'             => 'CABA',
             'slug'                  => 'test-band-' . uniqid(),
             'descripcion_actividad' => 'Test',
             'anio_inicio'           => 2024,

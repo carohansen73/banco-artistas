@@ -30,9 +30,9 @@
                 <p class="title-white">{{ $artista->nombre_artistico }}</p>
             </div>
 
-            @if($artista->localidad)
+            @if($artista->nombre_localidad)
                 <div class="">
-                    <p class=""><i class="fas fa-map-marker-alt me-1"></i>{{ $artista->localidad }}</p>
+                    <p class=""><i class="fas fa-map-marker-alt me-1"></i>{{ $artista->nombre_localidad }}</p>
                 </div>
             @endif
 

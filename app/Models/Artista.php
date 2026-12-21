@@ -15,7 +15,6 @@ class Artista extends Model
         'user_id',
         'disciplina_id',
         'nombre_artistico',
-        'localidad',
         'localidad_id',
         'slug',
         'img_perfil',
@@ -66,6 +65,12 @@ class Artista extends Model
     public function localidadRel()
     {
         return $this->belongsTo(Localidad::class, 'localidad_id');
+    }
+
+    /** Nombre de la localidad (desde la tabla localidades). */
+    public function getNombreLocalidadAttribute(): ?string
+    {
+        return $this->localidadRel?->nombre;
     }
 
     public function disciplina()

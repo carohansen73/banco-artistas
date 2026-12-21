@@ -82,7 +82,7 @@
                                     <p class="text-muted small mb-1">
                                         {{ $artista->disciplina->nombre ?? '—' }}
                                         &nbsp;·&nbsp;
-                                        {{ $artista->localidad }}
+                                        {{ $artista->nombre_localidad }}
                                     </p>
 
                                     {{-- ESTADO DE VISIBILIDAD --}}

@@ -50,7 +50,7 @@
                                 {{ $artista->nombre_artistico }}
                             </h3>
                             <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                                {{ $artista->localidad }}
+                                {{ $artista->nombre_localidad }}
                             </p>
 
                             {{-- Estado de revisión --}}
@@ -330,7 +330,7 @@
                                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
                                     @foreach ([
                                         ['Año de inicio', $artista->anio_inicio],
-                                        ['Localidad', $artista->localidad],
+                                        ['Localidad', $artista->nombre_localidad],
                                         ['Integrantes', $artista->integrantes ? count($artista->integrantes) : 'Solista'],
                                         ['Formación', $artista->tiene_formacion ? 'Sí' : 'No'],
                                         ['Documentación', $artista->tiene_documentacion ? 'Sí' : 'No'],

@@ -51,7 +51,6 @@ Route::get('/localidades/{localidad}/edit', [LocalidadController::class, 'edit']
 Route::put('/localidades/{localidad}', [LocalidadController::class, 'update'])->name('localidades.update');
 Route::post('/localidades/{localidad}/unir', [LocalidadController::class, 'merge'])->name('localidades.merge');
 Route::delete('/localidades/{localidad}', [LocalidadController::class, 'destroy'])->name('localidades.destroy');
-Route::patch('/localidades/asignar/{artista:id}', [LocalidadController::class, 'asignar'])->name('localidades.asignar');
 
 /* USUARIOS */
 // Route::get('/usuarios', [PlaceholderController::class, 'show'])->name('usuarios.index');

@@ -56,7 +56,7 @@ class ArtistaController extends Controller
      */
     public function home()
     {
-        $artistas = Artista::publicos()->orderBy('created_at', 'desc')->take(12)->get();
+        $artistas = Artista::publicos()->with('localidadRel')->orderBy('created_at', 'desc')->take(12)->get();
         $eventos = Evento::with('artistas')
             ->activos()
             ->destacados()
@@ -80,7 +80,7 @@ class ArtistaController extends Controller
     public function index()
     {
         $artistas = Artista::publicos()
-            ->with('disciplina', 'generos')
+            ->with('disciplina', 'generos', 'localidadRel')
             ->orderBy('nombre_artistico', 'desc')
             ->get();
         $disciplinas = Disciplina::orderBy('nombre')->get();
@@ -90,7 +90,7 @@ class ArtistaController extends Controller
         $artistasJs = $artistas->map(fn ($a) => [
             'slug'             => $a->slug,
             'nombre_artistico' => $a->nombre_artistico,
-            'localidad'        => $a->localidad,
+            'localidad'        => $a->nombre_localidad,
             'disciplina'       => $a->disciplina?->nombre,
             'generos'          => $a->generos->pluck('nombre'),
             'img_perfil'       => $a->img_perfil
@@ -374,7 +374,7 @@ class ArtistaController extends Controller
     public function misPerfiles()
     {
         $artistas = Artista::where('user_id', Auth::id())
-            ->with('disciplina')
+            ->with('disciplina', 'localidadRel')
             ->latest()
             ->get();
 
@@ -716,7 +716,7 @@ class ArtistaController extends Controller
      */
     public function searchArtists(Request $request){
 
-        $query = Artista::publicos()->with(['disciplina', 'generos']);
+        $query = Artista::publicos()->with(['disciplina', 'generos', 'localidadRel']);
 
         // Construye dinámicamente la consulta aplicando
         // únicamente los filtros enviados por el usuario.
@@ -738,7 +738,7 @@ class ArtistaController extends Controller
             $query->orderBy('nombre_artistico', 'desc')->get()->map(fn($a) => [
                 'slug'             => $a->slug,
                 'nombre_artistico' => $a->nombre_artistico,
-                'localidad'        => $a->localidad,
+                'localidad'        => $a->nombre_localidad,
                 'disciplina'       => $a->disciplina?->nombre,
                 'generos'          => $a->generos->pluck('nombre'),
                 'img_perfil'       => $a->img_perfil ? asset('storage/' . $a->img_perfil) : asset('img/default.jpg'),

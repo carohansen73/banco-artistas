@@ -126,7 +126,7 @@
                         @include('public.artistas.partials.card-artista', ['artista' => [
                             'slug'             => $artista->slug,
                             'nombre_artistico' => $artista->nombre_artistico,
-                            'localidad'        => $artista->localidad,
+                            'localidad'        => $artista->nombre_localidad,
                             'disciplina'       => $artista->disciplina?->nombre,
                             'generos'          => $artista->generos->pluck('nombre'),
                             'img_perfil'       => $artista->img_perfil

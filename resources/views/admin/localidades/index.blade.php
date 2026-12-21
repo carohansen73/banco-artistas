@@ -19,60 +19,6 @@
                 </div>
             @endif
 
-            {{-- Perfiles sin localidad asignada --}}
-            @if ($sinLocalidad->isNotEmpty())
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                    <div class="p-6">
-                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
-                            Perfiles sin localidad asignada
-                        </h3>
-                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-                            Elegí la localidad de la lista que corresponde a cada perfil.
-                        </p>
-
-                        <div class="overflow-x-auto">
-                            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                                <thead>
-                                    <tr>
-                                        <th class="py-3 pe-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Perfil</th>
-                                        <th class="py-3 px-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Escribió</th>
-                                        <th class="py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Asignar</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-                                    @foreach ($sinLocalidad as $a)
-                                        <tr>
-                                            <td class="py-3 pe-4 text-sm">
-                                                <a class="text-gray-900 dark:text-gray-100 hover:underline"
-                                                   href="{{ route('admin.artistas.show', $a) }}">{{ $a->nombre_artistico }}</a>
-                                            </td>
-                                            <td class="py-3 px-4 text-sm text-gray-600 dark:text-gray-400">{{ $a->localidad }}</td>
-                                            <td class="py-3">
-                                                <form method="POST" action="{{ route('admin.localidades.asignar', $a) }}" class="flex items-center gap-2">
-                                                    @csrf
-                                                    @method('PATCH')
-                                                    <select name="localidad_id" required
-                                                            class="rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-1.5 text-sm text-gray-900 dark:text-gray-100">
-                                                        <option value="">— Elegir —</option>
-                                                        @foreach ($opciones as $op)
-                                                            <option value="{{ $op->id }}">{{ $op->nombre }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                    <button type="submit"
-                                                            class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 transition">
-                                                        Asignar
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            @endif
-
             {{-- Listado --}}
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6">

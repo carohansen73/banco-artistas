@@ -26,7 +26,6 @@ class ArtistaFactory extends Factory
             'user_id'               => User::factory(),
             'disciplina_id'         => Disciplina::factory(),
             'nombre_artistico'      => $this->faker->name(),
-            'localidad'             => $this->faker->city(),
             'slug'                  => Str::slug($this->faker->unique()->words(2, true)) . '-' . uniqid(),
             'descripcion_actividad' => $this->faker->paragraph(),
             'anio_inicio'           => $this->faker->year(),
@@ -35,6 +34,7 @@ class ArtistaFactory extends Factory
             'tiene_documentacion'   => $this->faker->boolean(),
             'acepta_difusion'       => $this->faker->boolean(),
             'visible'               => false,
+            'localidad_id'          => null,
             'integrantes'           => null,
         ];
     }

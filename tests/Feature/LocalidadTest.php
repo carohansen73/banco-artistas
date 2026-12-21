@@ -41,12 +41,16 @@ class LocalidadTest extends TestCase
     public function test_formularios_de_crear_y_editar_abren(): void
     {
         $user = User::factory()->create();
-        $artista = Artista::factory()->create(['user_id' => $user->id, 'localidad' => 'Quilmes']);
+        $loc = Localidad::create(['nombre' => 'Quilmes', 'es_local' => false, 'activa' => true]);
+        $artista = Artista::factory()->create(['user_id' => $user->id, 'localidad_id' => $loc->id]);
 
         $this->actingAs($user)->get(route('artista.create'))
             ->assertOk()->assertSee('data-localidad-select', false);
         $this->actingAs($user)->get(route('artista.edit', $artista->slug))
             ->assertOk()->assertSee('Quilmes');
+
+        // los perfiles no se guardan más con el texto de la localidad
+        $this->assertFalse(\Illuminate\Support\Facades\Schema::hasColumn('artistas', 'localidad'));
     }
 
     public function test_alta_con_localidad_de_la_lista(): void
@@ -60,7 +64,7 @@ class LocalidadTest extends TestCase
 
         $a = Artista::where('nombre_artistico', 'Grupo Test')->first();
         $this->assertSame($loc->id, $a->localidad_id);
-        $this->assertSame('Claromecó', $a->localidad);
+        $this->assertSame('Claromecó', $a->nombre_localidad);
     }
 
     public function test_alta_con_otra_localidad_la_agrega_a_la_lista(): void
@@ -76,7 +80,7 @@ class LocalidadTest extends TestCase
         $this->assertNotNull($nueva);
         $this->assertFalse($nueva->es_local);
         $this->assertSame($nueva->id, $a->localidad_id);
-        $this->assertSame('Mar del Plata', $a->localidad);
+        $this->assertSame('Mar del Plata', $a->nombre_localidad);
     }
 
     public function test_otra_con_texto_igual_a_uno_de_la_lista_se_vincula(): void
@@ -89,7 +93,7 @@ class LocalidadTest extends TestCase
 
         $a = Artista::where('nombre_artistico', 'Grupo Test')->first();
         $this->assertNotNull($a->localidad_id);
-        $this->assertSame('Tres Arroyos', $a->localidad);
+        $this->assertSame('Tres Arroyos', $a->nombre_localidad);
     }
 
     public function test_otra_repetida_no_duplica_la_localidad(): void
@@ -127,7 +131,7 @@ class LocalidadTest extends TestCase
     public function test_editar_perfil_con_localidad_de_la_lista(): void
     {
         $user = User::factory()->create();
-        $artista = Artista::factory()->create(['user_id' => $user->id, 'localidad' => 'Quilmes']);
+        $artista = Artista::factory()->create(['user_id' => $user->id]);
         $loc = Localidad::where('nombre', 'Reta')->first();
 
         $this->actingAs($user)->put(route('artista.update', $artista->slug), [
@@ -144,6 +148,6 @@ class LocalidadTest extends TestCase
 
         $artista->refresh();
         $this->assertSame($loc->id, $artista->localidad_id);
-        $this->assertSame('Reta', $artista->localidad);
+        $this->assertSame('Reta', $artista->nombre_localidad);
     }
 }
